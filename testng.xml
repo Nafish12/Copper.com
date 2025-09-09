@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "http://testng.org/testng-1.0.dtd"><suite name="All Test Suite"><test verbose="2" preserve-order="true" name="/Users/md.nafisali/Desktop/Practice/Selenium/CopperTest"><classes><class name="Test.LoginPageTest"><methods><include name="testLoginSuccessful"/></methods></class></classes></test></suite>
