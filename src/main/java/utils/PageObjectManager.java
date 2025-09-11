@@ -11,6 +11,7 @@ public class PageObjectManager{
     private SearchBarPart searchBarPart;
     private PeoplePage peoplePage;
     private AddPersonPage addPersonPage;
+    private LogoutPart logoutPart;
 
     public PageObjectManager(WebDriver driver){
         this.driver = driver;
@@ -49,6 +50,13 @@ public class PageObjectManager{
             addPersonPage = new AddPersonPage(driver);
         }
         return addPersonPage;
+    }
+
+    public LogoutPart getLogoutPart(){
+        if(logoutPart == null){
+            logoutPart = new LogoutPart(driver);
+        }
+        return logoutPart;
     }
 
 }

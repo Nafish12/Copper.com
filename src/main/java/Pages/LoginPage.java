@@ -20,6 +20,8 @@ public class LoginPage {
     private By createAccountLink = By.cssSelector(".signup_link");
     private By forgotPasswordLink = By.cssSelector(".forgot_password");
     private By signInButton = By.xpath("//input[@class='aue_cta_button']");
+    private By resetPasswordEmail = By.cssSelector(".text_field");
+    private By sendResetInstructionsButton = By.cssSelector(".aue_cta_button");
 
     public LoginPage(WebDriver driver) {
         this.driver = driver;
@@ -47,7 +49,7 @@ public class LoginPage {
         driver.findElement(googleSignIn).click();
     }
 
-    public void forgotPassword(){
+    public void clickForgotPassword(){
         try{
             driver.findElement(userEmailField).sendKeys(ConfigReader.get("useremail"));
             driver.findElement(nextButton).click();
@@ -56,6 +58,13 @@ public class LoginPage {
         }catch(Exception e){
             e.printStackTrace();
         }
+    }
+
+    public void sendResetPasswordLink(){
+        clickForgotPassword();
+        WebElement resetPasswordEmailField = driver.findElement(resetPasswordEmail);
+        resetPasswordEmailField.sendKeys(ConfigReader.get("useremail"));
+        driver.findElement(sendResetInstructionsButton).click();
     }
 
 }
