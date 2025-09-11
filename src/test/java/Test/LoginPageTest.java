@@ -95,16 +95,33 @@ public class LoginPageTest extends BaseTest {
         softAssert.assertAll();
     }
 
-    @Test(description= "Verify that forgot password sends us to forget password page")
+    @Test
+    @Description("Verify that forgot password sends us to forget password page")
+    @Story("As a registered user, I would like to access the forgot password page when I forget my password")
+    @Severity(SeverityLevel.CRITICAL)
     public void testForgotPassword(){
         pageObjectManager = new PageObjectManager(driver);
         softAssert = new SoftAssert();
 
-        pageObjectManager.getLoginPage().forgotPassword();
+        pageObjectManager.getLoginPage().clickForgotPassword();
 
         String url = driver.getCurrentUrl();
-        softAssert.assertTrue(url.contains("password/new"),"should redirect us to forgot password page");
+        softAssert.assertTrue(url.contains("password/new"),"user should be redirected to forgot password page");
 
+        softAssert.assertAll();
+    }
+
+    @Test
+    @Description("Verify a message is presented when a 'reset password' link is sent")
+    @Story("As a registered user, I would like  to be sent an email to reset my password")
+    @Severity(SeverityLevel.CRITICAL)
+    public void sendResetPasswordLink(){
+        pageObjectManager = new PageObjectManager(driver);
+        softAssert = new SoftAssert();
+
+        pageObjectManager.getLoginPage().sendResetPasswordLink();
+        boolean resetPasswordLinkSent = driver.findElement(By.xpath("//div[text()= 'If the email address entered corresponds to an existing account, an email with reset instructions has been sent.']")).isDisplayed();
+        softAssert.assertTrue(resetPasswordLinkSent, "A reset 'Password link' should be sent to the inputted registered Email");
         softAssert.assertAll();
     }
 }
