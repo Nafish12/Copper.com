@@ -15,7 +15,7 @@ import java.time.Duration;
 @Epic("Login Authentication")
 @Feature("Logout")
 public class LogoutPartTest extends BaseTest {
-    PageObjectManager pageObjectManager;
+    //PageObjectManager pageObjectManager;
     SoftAssert softAssert;
 
     @Test
